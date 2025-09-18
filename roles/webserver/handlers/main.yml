@@ -1,0 +1,4 @@
+- name: restart apache 2
+  service:
+    name: apache2
+    state: restarted

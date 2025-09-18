@@ -1,0 +1,25 @@
+- name: Atualizar cache e pacotes
+  apt:
+    update_cache: yes
+    
+- name: Instalar pacotes basicos 
+  apt:
+    name: "{{ pacotes_basicos }}"
+    state: present
+
+- name: Instalar Apache
+  apt:
+    nome: apache2
+    state: present
+
+- name: Criar usuário devops
+  user: 
+    name: "{{ usuario_dev}}"
+    create_home: yes
+    shell: /bin/bash
+
+- name: Publicar página inicial via template
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+  notify: restart apache2

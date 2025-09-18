@@ -1,0 +1,6 @@
+[web]
+192.168.56.10 
+
+[web:vars]
+ansible_user=vagrant
+ansible_private=C:/Users/Aluno/Desktop/ansible-demo/.vagrant/machines/webserver/virtualbox/private_key
